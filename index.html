@@ -21,7 +21,7 @@
       --electric: #00d4ff;
       --text: #e8e8f0;
       --text-dim: #888aa0;
-      --glow-gold: 0 0 20px rgba(212,160,23,0.6), 0 0 60px rgba(165, 129, 40, 0.2);
+      --glow-gold: 0 0 20px rgba(212,160,23,0.6), 0 0 60px rgba(212,160,23,0.2);
       --glow-blue: 0 0 20px rgba(0,212,255,0.5), 0 0 60px rgba(0,212,255,0.2);
     }
 
@@ -67,9 +67,10 @@
 
     /* NAV */
     nav {
+      z-index: 3000;
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 3000;
+      z-index: 1000;
       padding: 18px 40px;
       display: flex;
       align-items: center;
@@ -157,12 +158,18 @@
     }
     #hero-canvas {
       position: absolute;
-      inset: 0;
+      top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
       z-index: 0;
     }
     .hero-grid {
       position: absolute;
-      inset: 0;
+      top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
       background-image:
         linear-gradient(rgba(212,160,23,0.05) 1px, transparent 1px),
         linear-gradient(90deg, rgba(212,160,23,0.05) 1px, transparent 1px);
@@ -298,7 +305,10 @@
     .btn-primary::before {
       content: '';
       position: absolute;
-      inset: 0;
+      top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
       background: linear-gradient(135deg, var(--gold-light), #fff);
       opacity: 0;
       transition: opacity 0.3s;
@@ -459,7 +469,10 @@
     .about-image-frame::before {
       content: '';
       position: absolute;
-      inset: 0;
+      top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
       background: linear-gradient(135deg, rgba(212,160,23,0.3) 0%, transparent 50%, rgba(0,212,255,0.1) 100%);
       z-index: 1;
       pointer-events: none;
@@ -590,7 +603,10 @@
     .service-card::after {
       content: '';
       position: absolute;
-      inset: 0;
+      top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
       background: radial-gradient(circle at 50% 0%, rgba(212,160,23,0.06) 0%, transparent 70%);
       opacity: 0;
       transition: opacity 0.4s;
@@ -847,7 +863,10 @@
     }
     .gallery-overlay {
       position: absolute;
-      inset: 0;
+      top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
       background: linear-gradient(to top, rgba(5,6,8,0.8) 0%, transparent 60%);
       opacity: 0;
       transition: opacity 0.4s;
@@ -864,7 +883,10 @@
     }
     .gallery-border {
       position: absolute;
-      inset: 0;
+      top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
       border: 1px solid transparent;
       transition: border-color 0.4s;
       pointer-events: none;
@@ -874,7 +896,10 @@
     /* LIGHTBOX */
     .lightbox {
       position: fixed;
-      inset: 0;
+      top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
       background: rgba(5,6,8,0.96);
       z-index: 9990;
       display: flex;
@@ -1051,7 +1076,10 @@
     .map-placeholder::before {
       content: '';
       position: absolute;
-      inset: 0;
+      top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
       background-image:
         linear-gradient(rgba(212,160,23,0.06) 1px, transparent 1px),
         linear-gradient(90deg, rgba(212,160,23,0.06) 1px, transparent 1px);
@@ -1174,25 +1202,26 @@
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
     }
     @media (max-width: 768px) {
-      nav { padding: 16px 20px; }
+      nav {
+      z-index: 3000; padding: 16px 20px; }
       nav.scrolled { padding: 12px 20px; }
       .nav-links { display: none; }
       .nav-hamburger { display: flex; }
-.nav-links.open {
-  display: flex;
-  flex-direction: column;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh; /* important */
-  background: rgba(5,6,8,0.98);
-  backdrop-filter: blur(20px);
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  z-index: 2000; /* higher than everything */
-}
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(5,6,8,0.98);
+        backdrop-filter: blur(20px);
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        z-index: 2000;
+      }
       .nav-links.open a { font-size: 22px; }
       section { padding: 70px 20px; }
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -1218,27 +1247,6 @@
       body { cursor: auto; }
       .cursor, .cursor-ring { display: none; }
     }
-    .instagram-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: linear-gradient(135deg, #E1306C, #F77737, #FCAF45);
-  color: #fff;
-  padding: 14px 28px;
-  border-radius: 4px;
-  font-weight: 700;
-  font-size: 15px;
-  text-decoration: none;
-  margin-top: 10px;
-  transition: all 0.3s;
-  box-shadow: 0 0 20px rgba(225,48,108,0.4);
-}
-
-.instagram-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 40px rgba(225,48,108,0.6);
-}
   </style>
 </head>
 <body>
@@ -1638,15 +1646,12 @@
           <div class="contact-icon">📸</div>
           <div>
             <div class="contact-detail-title">Instagram</div>
-            <a href="https://www.instagram.com/motoscankvp" target="_blank" class="contact-detail-value">@motoscankvp</a>
+            <a href="https://instagram.com/motoscankvp" target="_blank" class="contact-detail-value">@motoscankvp</a>
           </div>
         </div>
 <a href="https://wa.me/919952052027" target="_blank" class="whatsapp-btn">
           💬 Chat on WhatsApp
         </a>
-        <a href="https://www.instagram.com/motoscankvp" target="_blank" class="instagram-btn">
-  📸 Follow on Instagram
-</a>
 <a href="https://maps.google.com/maps?q=9.166211128234863%2C77.85049438476562&z=17&hl=en" target="_blank" style="text-decoration: none; display: block;">
           <div class="map-placeholder">
             <div class="map-inner">
@@ -1760,10 +1765,10 @@ window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 60);
 });
 
+// MOBILE MENU
 function toggleMenu() {
   const menu = document.getElementById('navLinks');
   menu.classList.toggle('open');
-
   document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : 'auto';
 }
 function closeMenu() {
