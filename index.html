@@ -69,7 +69,7 @@
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 1000;
+      z-index: 3000;
       padding: 18px 40px;
       display: flex;
       align-items: center;
@@ -1178,18 +1178,21 @@
       nav.scrolled { padding: 12px 20px; }
       .nav-links { display: none; }
       .nav-hamburger { display: flex; }
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        inset: 0;
-        background: rgba(5,6,8,0.98);
-        backdrop-filter: blur(20px);
-        align-items: center;
-        justify-content: center;
-        gap: 32px;
-        z-index: 999;
-      }
+.nav-links.open {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* important */
+  background: rgba(5,6,8,0.98);
+  backdrop-filter: blur(20px);
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  z-index: 2000; /* higher than everything */
+}
       .nav-links.open a { font-size: 22px; }
       section { padding: 70px 20px; }
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -1757,9 +1760,11 @@ window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 60);
 });
 
-// MOBILE MENU
 function toggleMenu() {
-  document.getElementById('navLinks').classList.toggle('open');
+  const menu = document.getElementById('navLinks');
+  menu.classList.toggle('open');
+
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : 'auto';
 }
 function closeMenu() {
   document.getElementById('navLinks').classList.remove('open');
