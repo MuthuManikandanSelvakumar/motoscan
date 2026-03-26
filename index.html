@@ -1763,6 +1763,13 @@ document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; })
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 60);
+
+  // FIX: force close menu on scroll
+  const menu = document.getElementById('navLinks');
+  if (menu.classList.contains('open')) {
+    menu.classList.remove('open');
+    document.body.style.overflow = 'auto';
+  }
 });
 
 // MOBILE MENU
@@ -1772,7 +1779,9 @@ function toggleMenu() {
   document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : 'auto';
 }
 function closeMenu() {
-  document.getElementById('navLinks').classList.remove('open');
+  const menu = document.getElementById('navLinks');
+  menu.classList.remove('open');
+  document.body.style.overflow = 'auto';
 }
 
 // MARQUEE
